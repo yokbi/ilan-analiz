@@ -94,6 +94,30 @@ Kod tarafında açık madde kalmadı.
 
 - [ ] Üçüncü bir ilan sitesi adaptörü. Maliyeti yaklaşık 130 satır —
       yordamı [`CONTRIBUTING.md`](CONTRIBUTING.md)'de.
+      Depo sahibi siteleri seçti: önce **letgo** (`https://www.letgo.com/araba_c15706`
+      ve tekil ilanlar), sonra **dod.com.tr**; her biri ayrı PR.
+      **Engel (2026-11-30): iki sitenin de gerçek sayfası bulut ortamından alınamadı.**
+      - `www.letgo.com`: her URL (ana sayfa dahil) Akamai "Challenge Validation"
+        sayfası (JS ile çözülen kripto bulmaca, ~1,9 KB) döndürüyor; ilan HTML'i,
+        `__NEXT_DATA__` ya da veri ucu görünmüyor. `robots.txt` erişilebilir.
+      - `www.dod.com.tr`: her URL (`robots.txt` dahil) Cloudflare yönetilen
+        doğrulaması döndürüyor (HTTP 403, `cf-mitigated: challenge`). 403 vekil
+        sunucudan değil Cloudflare'den geliyor; ek alan adı izni çözmez.
+      - Doğrulamayı otomatik tarayıcıyla aşmak sitenin bot korumasını atlatmak
+        olur — yapılmadı. Yapıyı tahmin ederek fixture yazmak da yasak
+        (CONTRIBUTING). Bu yüzden adaptör kodu yazılmadı.
+      - 👤 **Çözüm:** kendi tarayıcınızda bir letgo araba liste sayfasını ve bir
+        tekil ilanı açıp "Farklı kaydet → Web sayfası, yalnız HTML" ile kaydedin
+        (dod için de aynısı) ve depoya/oturuma verin. Kişisel alanlar
+        (ad, telefon, mahalle) fixture'a alınırken maskelenecek; adaptör o
+        HTML'den yazılır.
+      - Hukuk notu (→ 2.5): letgo `robots.txt` genelde `Allow: /`; `/api/`,
+        filtreli arama ve sohbet yolları tarayıcılara kapalı. İçerik betiği
+        kullanıcının açtığı sayfayı okuduğu için tarama sayılmaz, ama letgo'nun
+        `/api/` uçlarından veri çekmek hem `robots.txt`'e hem "kendiliğinden istek
+        yok" kuralına aykırı olur — adaptör yalnız DOM'u okumalı. Kullanım
+        şartları sayfaları da aynı doğrulamanın arkasında olduğu için okunamadı;
+        dod.com.tr'nin `robots.txt`'i de okunamadı.
 
 ### 1.5 CI maliyeti · öncelik: düşük
 
@@ -153,6 +177,8 @@ gerçek bir Firefox'ta açılmadı.**
       **yeterli olup olmadığı** teknik değil hukuki bir değerlendirme.
 - [ ] Gizlilik politikası metninin kendisi.
 - [ ] Üzerinde çalışılan sitelerin kullanım şartlarına uygunluk değerlendirmesi.
+      letgo ve dod.com.tr eklenecekse onların şartları da (bkz. 1.4 notu: bot
+      koruması yüzünden buradan okunamadı).
 
 ---
 
